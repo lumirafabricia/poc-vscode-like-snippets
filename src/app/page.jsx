@@ -9,10 +9,16 @@ basic formatting means adding tags headings date or created at timestamp  bullet
 
 
 // import Image from "next/image";
-
+// import db 
+import db from "../database_sqlite/dbcon";
 
 export default function Home() {
+  let sni = db.prepare("select * from snippets;").all()
   return (
-    <></>
+    <>
+    {sni.map(s => (
+        <div key={s.id}>{s.name}</div>
+      ))}
+    </>
   );
 }
