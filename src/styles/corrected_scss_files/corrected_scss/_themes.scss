@@ -1,0 +1,268 @@
+// Six deliberately differentiated palettes.
+// Each theme defines colour relationships AND material/lighting tokens.
+// Switch globally: document.documentElement.dataset.theme = "ocean-teal";
+
+$themes: (
+  "lunar-ivory": (
+    "background": #E8E7E4,
+    "background-secondary": #DCDDE0,
+    "background-tertiary": #D0D2D7,
+    "surface": #F4F2ED,
+    "surface-secondary": #E9E8E3,
+    "surface-elevated": #FBFAF7,
+    "surface-hover": #F8F5ED,
+    "surface-active": #E4E1D8,
+    "text": #252D38,
+    "text-secondary": #56616E,
+    "text-muted": #818B96,
+    "text-inverse": #F8F6F0,
+    "border": #C5C9CC,
+    "border-subtle": #D8DADD,
+    "border-strong": #9FA9B0,
+    "accent": #8D789D,
+    "accent-secondary": #B68D72,
+    "accent-contrast": #FFFFFF,
+    "accent-muted": #DCD2E1,
+    "success": #557F70,
+    "warning": #B17B42,
+    "danger": #B65F66,
+    "info": #648CA5,
+    "shadow-color": #263342,
+    "edge-highlight": rgba(255,255,255,.92),
+    "surface-sheen": rgba(255,255,255,.58),
+    "edge-lowlight": rgba(87,95,105,.16),
+    "glow": rgba(178,145,190,.32),
+    "ambient-glow-one": rgba(190,171,208,.28),
+    "ambient-glow-two": rgba(220,185,155,.24),
+    "overlay": rgba(27,35,45,.42),
+    "gradient-background": "linear-gradient(135deg, #E8E7E4 0%, #DDE2E4 48%, #E8DFD8 100%)",
+    "gradient-surface": "linear-gradient(145deg, #FFFFFF 0%, #F4F2ED 42%, #E6E8E7 100%)",
+    "gradient-accent": "linear-gradient(130deg, #B68D72 0%, #8D789D 100%)",
+    "gradient-metal": "linear-gradient(135deg, #FFFFFF 0%, #C9C9C4 35%, #EEE5D9 62%, #A9B4BC 100%)"
+  ),
+
+  "ocean-teal": (
+    "background": #102A35,
+    "background-secondary": #183B49,
+    "background-tertiary": #244A58,
+    "surface": #214754,
+    "surface-secondary": #2C5660,
+    "surface-elevated": #345F68,
+    "surface-hover": #38636B,
+    "surface-active": #426E75,
+    "text": #EAF1EF,
+    "text-secondary": #B8CDD0,
+    "text-muted": #8AA8AD,
+    "text-inverse": #102A35,
+    "border": #527783,
+    "border-subtle": #3C626D,
+    "border-strong": #7899A0,
+    "accent": #54C5BD,
+    "accent-secondary": #D2A77E,
+    "accent-contrast": #102A35,
+    "accent-muted": #315F65,
+    "success": #83C5A5,
+    "warning": #E5B86D,
+    "danger": #E28A83,
+    "info": #83BBD5,
+    "shadow-color": #06151D,
+    "edge-highlight": rgba(222,250,247,.22),
+    "surface-sheen": rgba(142,218,214,.18),
+    "edge-lowlight": rgba(0,12,18,.48),
+    "glow": rgba(82,211,202,.34),
+    "ambient-glow-one": rgba(43,151,157,.23),
+    "ambient-glow-two": rgba(194,137,104,.15),
+    "overlay": rgba(3,15,22,.66),
+    "gradient-background": "linear-gradient(130deg, #102A35 0%, #173B49 48%, #263B4A 100%)",
+    "gradient-surface": "linear-gradient(145deg, #416B73 0%, #2B5661 38%, #1D414E 100%)",
+    "gradient-accent": "linear-gradient(125deg, #65D4C8 0%, #4A9FAD 55%, #D2A77E 100%)",
+    "gradient-metal": "linear-gradient(135deg, #D7E4DF 0%, #789DA2 32%, #D5B995 60%, #557984 100%)"
+  ),
+
+  "crimson-dusk": (
+    "background": #291D2B,
+    "background-secondary": #3A2637,
+    "background-tertiary": #4B3040,
+    "surface": #49313E,
+    "surface-secondary": #563A48,
+    "surface-elevated": #654552,
+    "surface-hover": #684957,
+    "surface-active": #76515D,
+    "text": #F4EAE7,
+    "text-secondary": #D8C1C0,
+    "text-muted": #B09398,
+    "text-inverse": #291D2B,
+    "border": #805D68,
+    "border-subtle": #684956,
+    "border-strong": #A77B7D,
+    "accent": #D17B82,
+    "accent-secondary": #D7B16F,
+    "accent-contrast": #2B1A25,
+    "accent-muted": #704652,
+    "success": #8EB89A,
+    "warning": #E2B66E,
+    "danger": #E28B83,
+    "info": #9BA8CF,
+    "shadow-color": #170D18,
+    "edge-highlight": rgba(255,231,220,.22),
+    "surface-sheen": rgba(235,170,173,.16),
+    "edge-lowlight": rgba(16,5,15,.52),
+    "glow": rgba(220,143,135,.30),
+    "ambient-glow-one": rgba(166,78,104,.23),
+    "ambient-glow-two": rgba(196,145,91,.15),
+    "overlay": rgba(18,8,18,.68),
+    "gradient-background": "linear-gradient(130deg, #291D2B 0%, #442B3D 52%, #392B3D 100%)",
+    "gradient-surface": "linear-gradient(145deg, #704B58 0%, #543747 42%, #3C2939 100%)",
+    "gradient-accent": "linear-gradient(125deg, #D7B16F 0%, #D17B82 58%, #A76E91 100%)",
+    "gradient-metal": "linear-gradient(135deg, #F0D9C2 0%, #B77D7A 34%, #D7B16F 66%, #79556C 100%)"
+  ),
+
+  "amethyst-mist": (
+    "background": #25243A,
+    "background-secondary": #32324C,
+    "background-tertiary": #41435D,
+    "surface": #3C3D59,
+    "surface-secondary": #484A67,
+    "surface-elevated": #555675,
+    "surface-hover": #585B79,
+    "surface-active": #666985,
+    "text": #F0EDF7,
+    "text-secondary": #CBC6E0,
+    "text-muted": #A39DBE,
+    "text-inverse": #25243A,
+    "border": #686987,
+    "border-subtle": #535572,
+    "border-strong": #8887A8,
+    "accent": #B49AE8,
+    "accent-secondary": #83C5D5,
+    "accent-contrast": #211D35,
+    "accent-muted": #575276,
+    "success": #83C6AD,
+    "warning": #E2C17C,
+    "danger": #DE91A7,
+    "info": #83B8E0,
+    "shadow-color": #111020,
+    "edge-highlight": rgba(245,238,255,.24),
+    "surface-sheen": rgba(190,170,238,.18),
+    "edge-lowlight": rgba(12,10,28,.50),
+    "glow": rgba(183,153,238,.36),
+    "ambient-glow-one": rgba(126,100,190,.25),
+    "ambient-glow-two": rgba(93,169,192,.16),
+    "overlay": rgba(12,10,27,.68),
+    "gradient-background": "linear-gradient(130deg, #25243A 0%, #34324F 48%, #344354 100%)",
+    "gradient-surface": "linear-gradient(145deg, #626184 0%, #494A6B 42%, #373950 100%)",
+    "gradient-accent": "linear-gradient(125deg, #B49AE8 0%, #83C5D5 100%)",
+    "gradient-metal": "linear-gradient(135deg, #E6DDF7 0%, #A99BD3 35%, #A2D0D9 68%, #7D83A9 100%)"
+  ),
+
+  "solar-amber": (
+    "background": #3A3028,
+    "background-secondary": #4C3B2D,
+    "background-tertiary": #5E4934,
+    "surface": #5B4938,
+    "surface-secondary": #6A5540,
+    "surface-elevated": #7A6248,
+    "surface-hover": #80684C,
+    "surface-active": #8C7353,
+    "text": #FFF1D9,
+    "text-secondary": #E3CFAC,
+    "text-muted": #BDA582,
+    "text-inverse": #35281C,
+    "border": #927858,
+    "border-subtle": #796247,
+    "border-strong": #B89A70,
+    "accent": #E4B75F,
+    "accent-secondary": #8FC0B0,
+    "accent-contrast": #352719,
+    "accent-muted": #795F3C,
+    "success": #9BC49A,
+    "warning": #F0C46C,
+    "danger": #E18B73,
+    "info": #91B9CC,
+    "shadow-color": #21160D,
+    "edge-highlight": rgba(255,239,207,.25),
+    "surface-sheen": rgba(231,192,128,.18),
+    "edge-lowlight": rgba(24,13,5,.50),
+    "glow": rgba(239,184,91,.34),
+    "ambient-glow-one": rgba(210,143,66,.22),
+    "ambient-glow-two": rgba(115,170,145,.13),
+    "overlay": rgba(25,17,11,.68),
+    "gradient-background": "linear-gradient(130deg, #3A3028 0%, #59432F 48%, #3D4540 100%)",
+    "gradient-surface": "linear-gradient(145deg, #82694B 0%, #69533D 44%, #514235 100%)",
+    "gradient-accent": "linear-gradient(125deg, #E9C477 0%, #D18B4F 58%, #8FC0B0 100%)",
+    "gradient-metal": "linear-gradient(135deg, #F8E5B8 0%, #C99B58 36%, #E7C98C 65%, #789C8E 100%)"
+  ),
+
+  "frosted-nebula": (
+    "background": #DDE4EC,
+    "background-secondary": #CFD9E5,
+    "background-tertiary": #C1CEDD,
+    "surface": #EDF1F5,
+    "surface-secondary": #E0E7EF,
+    "surface-elevated": #F8FAFC,
+    "surface-hover": #F1F3F8,
+    "surface-active": #D8E1EC,
+    "text": #293747,
+    "text-secondary": #53677A,
+    "text-muted": #7F91A3,
+    "text-inverse": #F8FAFC,
+    "border": #B8C6D4,
+    "border-subtle": #D0D9E3,
+    "border-strong": #91A6B9,
+    "accent": #718FD0,
+    "accent-secondary": #C58FB9,
+    "accent-contrast": #FFFFFF,
+    "accent-muted": #C8D4EA,
+    "success": #5D9C91,
+    "warning": #B98A55,
+    "danger": #BF7185,
+    "info": #669FC4,
+    "shadow-color": #34485D,
+    "edge-highlight": rgba(255,255,255,.96),
+    "surface-sheen": rgba(210,222,244,.54),
+    "edge-lowlight": rgba(66,85,107,.15),
+    "glow": rgba(133,160,220,.34),
+    "ambient-glow-one": rgba(142,169,218,.25),
+    "ambient-glow-two": rgba(213,157,198,.20),
+    "overlay": rgba(34,49,67,.44),
+    "gradient-background": "linear-gradient(130deg, #DDE4EC 0%, #D4DDEB 48%, #E9DDE9 100%)",
+    "gradient-surface": "linear-gradient(145deg, #FFFFFF 0%, #EDF1F5 42%, #DCE5EE 100%)",
+    "gradient-accent": "linear-gradient(125deg, #718FD0 0%, #C58FB9 100%)",
+    "gradient-metal": "linear-gradient(135deg, #FFFFFF 0%, #B7C8D9 34%, #E8C9DF 65%, #9EB4CE 100%)"
+  )
+);
+
+@mixin emit-theme($palette) {
+  @each $name, $value in $palette {
+    --#{$name}: #{$value};
+  }
+}
+
+@each $name, $palette in $themes {
+  @if $name == "lunar-ivory" {
+    :root,
+    [data-theme="#{$name}"] { @include emit-theme($palette); }
+  } @else {
+    [data-theme="#{$name}"] { @include emit-theme($palette); }
+  }
+}
+
+
+// Optional long-form aliases for application code and future theme tooling.
+// These aliases resolve dynamically when data-theme changes on <html>.
+:root {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}

@@ -1,0 +1,10 @@
+// Single styling aggregator. Import this once from app/globals.scss.
+// Deliberately no cryptic utility-class compositions: components use semantic classes.
+
+@use "variables";
+@use "layers";
+@use "themes";
+@use "mixins";
+@use "base";
+@use "components";
+@use "DivCards";

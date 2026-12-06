@@ -1,0 +1,218 @@
+// Reusable layout, material, depth and interaction mixins.
+@use "sass:map";
+@use "sass:list";
+@use "variables" as *;
+@use "layers" as layer-system;
+
+@function tint($token, $amount: 50%) {
+  @return color-mix(in srgb, var(--#{$token}) #{$amount}, transparent);
+}
+
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: null, $wrap: nowrap) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+  @if $gap != null { gap: $gap; }
+}
+
+@mixin stack($gap: var(--spacing-md)) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+@mixin grid($columns: 1, $gap: var(--spacing-md)) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gap;
+}
+
+@mixin container($key: "standard") {
+  width: 100%;
+  max-width: var(--container-#{$key});
+  margin-inline: auto;
+  padding-inline: var(--spacing-lg);
+}
+
+@mixin scrollable($axis: both) {
+  overflow: auto;
+  @if $axis == x { overflow-y: hidden; }
+  @if $axis == y { overflow-x: hidden; }
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  &::-webkit-scrollbar { width: 8px; height: 8px; }
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--border-strong), var(--border));
+    border-radius: var(--radius-pill);
+  }
+  &::-webkit-scrollbar-track { background: transparent; }
+}
+
+@mixin breakpoint-up($key) {
+  @media (min-width: map.get($breakpoints, $key)) { @content; }
+}
+
+@mixin breakpoint-down($key) {
+  @media (max-width: calc(#{map.get($breakpoints, $key)} - 1px)) { @content; }
+}
+
+@mixin type($key) {
+  font-size: var(--text-#{$key}-size);
+  line-height: var(--text-#{$key}-line);
+  font-weight: var(--text-#{$key}-weight);
+}
+
+// A layered 2.5D material surface: tonal gradient, cast shadow, contact
+// shadow, inset bevel and a fine light-catching edge.
+@mixin surface($level: 2, $radius: "lg") {
+  background:
+    linear-gradient(145deg, var(--surface-sheen, var(--edge-highlight)) 0%, transparent 34%),
+    linear-gradient(155deg, var(--surface-elevated) 0%, var(--surface) 48%, var(--surface-secondary) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-#{$radius});
+  box-shadow:
+    var(--shadow-#{$level}),
+    inset 0 1px 0 var(--edge-highlight),
+    inset 0 -1px 0 var(--edge-lowlight);
+  background-clip: padding-box;
+}
+
+@mixin surface-frosted($level: 3, $radius: "lg") {
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--edge-highlight) 30%, transparent), transparent 48%),
+    color-mix(in srgb, var(--surface-elevated) 82%, transparent);
+  border: 1px solid var(--edge-highlight);
+  border-radius: var(--radius-#{$radius});
+  box-shadow:
+    var(--shadow-#{$level}),
+    inset 0 1px 0 var(--edge-highlight),
+    inset 0 -1px 0 var(--edge-lowlight);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+}
+
+@mixin surface-inset($radius: "md") {
+  background: linear-gradient(155deg, var(--surface-secondary), var(--background-secondary));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-#{$radius});
+  box-shadow:
+    inset 0 2px 5px color-mix(in srgb, var(--shadow-color) 18%, transparent),
+    inset 0 1px 0 var(--edge-lowlight);
+}
+
+@mixin metallic-edge($width: 1px) {
+  border: $width solid transparent;
+  background:
+    linear-gradient(145deg, var(--surface-elevated), var(--surface-secondary)) padding-box,
+    var(--gradient-metal) border-box;
+}
+
+@mixin shape($name) {
+  $shape: map.get($shapes, $name);
+  @if $shape == null { @error "Unknown shape '#{$name}'."; }
+  border-radius: map.get($shape, "radius");
+  @if map.get($shape, "clip") != null { clip-path: map.get($shape, "clip"); }
+}
+
+@mixin focusable {
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--focus-ring);
+  }
+}
+
+@mixin hover-lift($distance: -3px, $level: 3) {
+  transition:
+    transform var(--duration-base) var(--easing-standard),
+    box-shadow var(--duration-base) var(--easing-standard),
+    filter var(--duration-base) var(--easing-standard);
+  &:hover {
+    transform: translateY($distance);
+    box-shadow: var(--shadow-#{$level}), inset 0 1px 0 var(--edge-highlight);
+    filter: saturate(1.04) brightness(1.025);
+  }
+  &:active { transform: translateY(-1px); }
+}
+
+@mixin theme-swap($properties: (background, background-color, color, border-color, box-shadow)) {
+  $transitions: ();
+  @each $property in $properties {
+    $transitions: list.append(
+      $transitions,
+      #{$property} var(--duration-theme-swap) var(--easing-standard),
+      comma
+    );
+  }
+  transition: $transitions;
+}
+
+@mixin disabled {
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.48;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: saturate(.55);
+  }
+}
+
+@mixin button-base {
+  @include flex(row, center, center, var(--spacing-xs));
+  @include type("label");
+  @include focusable;
+  @include disabled;
+  min-height: 2.5rem;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--shadow-color) 20%, transparent), inset 0 1px 0 var(--edge-highlight);
+  transition:
+    transform var(--duration-fast) var(--easing-standard),
+    background var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+  &:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px color-mix(in srgb, var(--shadow-color) 18%, transparent);
+  }
+}
+
+@mixin input-base {
+  @include type("body");
+  @include focusable;
+  @include disabled;
+  width: 100%;
+  min-height: 2.6rem;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  color: var(--text);
+  background: linear-gradient(180deg, var(--surface-secondary), var(--background-secondary));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow:
+    inset 0 2px 4px color-mix(in srgb, var(--shadow-color) 14%, transparent),
+    inset 0 1px 0 var(--edge-lowlight);
+  transition: border-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard);
+  &::placeholder { color: var(--text-muted); }
+  &:hover { border-color: var(--border-strong); }
+  &:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring), inset 0 1px 2px color-mix(in srgb, var(--shadow-color) 10%, transparent);
+  }
+  &[data-invalid="true"] { border-color: var(--danger); }
+}
+
+@mixin badge-base {
+  @include flex(row, center, center, var(--spacing-2xs));
+  @include type("metadata");
+  min-height: 1.5rem;
+  padding: 0.2rem var(--spacing-sm);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  box-shadow: inset 0 1px 0 var(--edge-highlight);
+}

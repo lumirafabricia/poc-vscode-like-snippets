@@ -1,0 +1,100 @@
+// Card primitives and semantic card components.
+// Each card has one descriptive class; states use data attributes.
+
+@use "mixins" as *;
+@use "layers" as layer-system;
+
+@mixin card-frame($level: 2, $radius: "lg", $padding: var(--spacing-lg)) {
+  @include surface($level, $radius);
+  position: relative;
+  isolation: isolate;
+  padding: $padding;
+  overflow: hidden;
+  @include theme-swap;
+}
+
+.application-card {
+  @include card-frame(2, "lg");
+  @include hover-lift(-2px, 3);
+}
+
+.application-content-card {
+  @include card-frame(3, "xl", var(--spacing-xl));
+  @include hover-lift(-3px, 4);
+}
+
+.application-compact-card {
+  @include card-frame(1, "md", var(--spacing-md));
+}
+
+.application-elevated-card {
+  @include card-frame(4, "xl");
+  @include hover-lift(-3px, 5);
+}
+
+.application-image-card {
+  @include card-frame(3, "xl", 0);
+  @include hover-lift(-3px, 4);
+  .application-card-media {
+    overflow: hidden;
+    img, picture, video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  .application-card-body { padding: var(--spacing-lg); }
+}
+
+.application-preview-card {
+  @include card-frame(4, "xl");
+  --card-tilt: var(--rotation-tilt-left-sm);
+  transform: perspective(1000px) rotate(var(--card-tilt)) translateZ(0);
+  transform-style: preserve-3d;
+  transition:
+    transform var(--duration-spatial) var(--easing-spring),
+    box-shadow var(--duration-base) var(--easing-standard),
+    filter var(--duration-base) var(--easing-standard);
+  &:hover {
+    transform: perspective(1000px) rotate(0deg) translateY(-5px) translateZ(8px);
+    box-shadow: var(--shadow-5), inset 0 1px 0 var(--edge-highlight);
+    filter: brightness(1.035);
+  }
+  &[data-tilt="right"] { --card-tilt: var(--rotation-tilt-right-sm); }
+  &[data-tilt="none"] { --card-tilt: 0deg; }
+}
+
+.application-card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 2px);
+  background: linear-gradient(145deg, var(--surface-elevated), var(--background-tertiary));
+  box-shadow: inset 0 1px 0 var(--edge-highlight);
+}
+
+.application-card-body {
+  @include stack(var(--spacing-sm));
+  padding: var(--spacing-lg);
+}
+
+.application-card-footer {
+  @include flex(row, space-between, center, var(--spacing-sm));
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--edge-highlight);
+  margin-top: auto;
+}
+
+.application-card[data-state="selected"],
+.application-content-card[data-state="selected"],
+.application-compact-card[data-state="selected"],
+.application-elevated-card[data-state="selected"],
+.application-image-card[data-state="selected"],
+.application-preview-card[data-state="selected"] {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    var(--shadow-4),
+    inset 0 1px 0 var(--edge-highlight);
+}

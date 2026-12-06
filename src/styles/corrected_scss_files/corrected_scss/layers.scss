@@ -1,0 +1,35 @@
+// Central stacking scale. Use only these named levels in component SCSS.
+@use "sass:map";
+
+$layers: (
+  "layer-0": 0,       // page canvas
+  "layer-1": 5,       // ambient decoration
+  "layer-2": 10,      // normal content
+  "layer-3": 15,      // raised content
+  "layer-4": 20,      // sticky regions
+  "layer-5": 25,      // floating cards
+  "layer-6": 30,      // dropdowns
+  "layer-7": 35,      // popovers and context menus
+  "layer-8": 40,      // drawers
+  "layer-9": 45,      // modal backdrop
+  "layer-10": 50,     // modal content
+  "layer-11": 55,     // notifications
+  "layer-12": 60      // tooltips
+);
+
+@function z($name) {
+  @if not map.has-key($layers, $name) {
+    @error "Unknown z-index layer '#{$name}'. Use layer-0 through layer-12.";
+  }
+  @return map.get($layers, $name);
+}
+
+@mixin layer($name) {
+  z-index: z($name);
+}
+
+:root {
+  @each $name, $value in $layers {
+    --z-#{$name}: #{$value};
+  }
+}

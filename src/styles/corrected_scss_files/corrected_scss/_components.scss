@@ -1,0 +1,285 @@
+// Foundational components. Variants use data attributes, never extra classes.
+@use "sass:list";
+@use "mixins" as *;
+@use "layers" as layer-system;
+
+.application-container {
+  @include container("standard");
+}
+
+.application-content-section {
+  @include stack(var(--spacing-lg));
+  padding-block: var(--spacing-xl);
+}
+
+.application-surface-panel {
+  @include surface(2, "lg");
+  @include theme-swap;
+  padding: var(--spacing-lg);
+}
+
+.application-elevated-panel {
+  @include surface(4, "lg");
+  @include theme-swap;
+  padding: var(--spacing-lg);
+}
+
+.application-frosted-panel {
+  @include surface-frosted(4, "xl");
+  padding: var(--spacing-lg);
+}
+
+.application-inset-panel {
+  @include surface-inset("lg");
+  padding: var(--spacing-md);
+}
+
+.application-scrollable-panel {
+  @include surface(1, "lg");
+  @include scrollable(y);
+  max-block-size: 24rem;
+  padding: var(--spacing-md);
+}
+
+.application-floating-panel {
+  @include surface-frosted(5, "xl");
+  @include layer-system.layer("layer-7");
+  position: absolute;
+  padding: var(--spacing-md);
+}
+
+.application-inline-container {
+  @include flex(row, flex-start, center, var(--spacing-sm), wrap);
+}
+
+.application-stack {
+  @include stack(var(--spacing-md));
+}
+
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--spacing-lg);
+}
+
+// Typography roles: display serif is deliberately restricted to display titles.
+$text-roles: (
+  "display": ("display", "text", "display"),
+  "heading-1": ("heading-1", "text", "display"),
+  "heading-2": ("heading-2", "text", "display"),
+  "heading-3": ("heading-3", "text", "display"),
+  "heading-4": ("heading-4", "text", "display"),
+  "subheading": ("subheading", "text", "body"),
+  "body": ("body", "text", "body"),
+  "body-small": ("body-small", "text-secondary", "body"),
+  "secondary-text": ("secondary", "text-secondary", "body"),
+  "muted-text": ("secondary", "text-muted", "body"),
+  "caption": ("caption", "text-secondary", "body"),
+  "metadata": ("metadata", "text-muted", "body"),
+  "inline-label": ("label", "text-secondary", "body")
+);
+
+@each $name, $settings in $text-roles {
+  .application-#{$name} {
+    font-size: var(--text-#{list.nth($settings, 1)}-size);
+    line-height: var(--text-#{list.nth($settings, 1)}-line);
+    font-weight: var(--text-#{list.nth($settings, 1)}-weight);
+    color: var(--#{list.nth($settings, 2)});
+    @if list.nth($settings, 3) == "display" {
+      font-family: var(--font-display);
+    } @else {
+      font-family: var(--font-body);
+    }
+  }
+}
+
+.application-tag {
+  @include badge-base;
+  color: var(--text-secondary);
+  background: linear-gradient(145deg, var(--surface-elevated), var(--surface-secondary));
+}
+
+.application-divider {
+  display: block;
+  border: 0;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--edge-highlight);
+  margin-block: var(--spacing-md);
+  &[data-orientation="vertical"] {
+    display: inline-block;
+    width: 1px;
+    height: 1em;
+    margin-inline: var(--spacing-sm);
+    margin-block: 0;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    vertical-align: middle;
+  }
+}
+
+.application-marker {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+  filter: drop-shadow(0 0 5px var(--glow));
+}
+
+.application-badge {
+  @include badge-base;
+  color: var(--accent-contrast);
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+}
+
+@each $status, $colour in (
+  "success": var(--success),
+  "warning": var(--warning),
+  "danger": var(--danger),
+  "info": var(--info),
+  "neutral": var(--surface-secondary)
+) {
+  .application-badge[data-variant="#{$status}"] {
+    color: if($status == "neutral", var(--text-secondary), var(--text-inverse));
+    background: linear-gradient(145deg, color-mix(in srgb, #{$colour} 86%, white), #{$colour});
+    border-color: color-mix(in srgb, #{$colour} 55%, transparent);
+  }
+}
+
+.application-status-indicator {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 10px var(--glow);
+}
+
+@each $status in ("success", "warning", "danger", "info") {
+  .application-status-indicator[data-status="#{$status}"] {
+    background: var(--#{$status});
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--#{$status}) 22%, transparent);
+  }
+}
+
+.application-button {
+  @include button-base;
+  color: var(--text);
+  background: linear-gradient(145deg, var(--surface-elevated), var(--surface-secondary));
+  &:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-2), inset 0 1px 0 var(--edge-highlight);
+  }
+  &[data-variant="primary"] {
+    color: var(--accent-contrast);
+    border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--shadow-color) 28%, transparent), inset 0 1px 0 rgba(255,255,255,.28);
+    &:hover { filter: brightness(1.08) saturate(1.06); }
+  }
+  &[data-variant="tertiary"] {
+    background: transparent;
+    border-color: transparent;
+    color: var(--accent);
+    box-shadow: none;
+    &:hover { background: var(--surface-hover); }
+  }
+  &[data-variant="subtle"] {
+    background: var(--surface-secondary);
+    border-color: var(--border-subtle);
+    box-shadow: inset 0 1px 0 var(--edge-highlight);
+  }
+}
+
+.application-icon-button {
+  @include button-base;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0;
+  color: var(--text-secondary);
+  background: linear-gradient(145deg, var(--surface-elevated), var(--surface-secondary));
+}
+
+.application-input,
+.application-textarea,
+.application-select {
+  @include input-base;
+}
+
+.application-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.application-select {
+  appearance: none;
+  padding-right: var(--spacing-2xl);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%),
+    linear-gradient(180deg, var(--surface-secondary), var(--background-secondary));
+  background-position:
+    calc(100% - 17px) 52%,
+    calc(100% - 12px) 52%,
+    0 0;
+  background-size: 5px 5px, 5px 5px, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.application-checkbox {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-content: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: linear-gradient(145deg, var(--surface-elevated), var(--surface-secondary));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--shadow-color) 14%, transparent);
+  cursor: pointer;
+  &:checked {
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+    border-color: var(--accent);
+  }
+  &:checked::before {
+    content: "";
+    width: 5px;
+    height: 9px;
+    border: solid var(--accent-contrast);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+  }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+.application-toggle {
+  appearance: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--background-tertiary), var(--surface-secondary));
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--shadow-color) 18%, transparent);
+  cursor: pointer;
+  transition: background var(--duration-base) var(--easing-standard), border-color var(--duration-base) var(--easing-standard);
+  &::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff, var(--text-muted));
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-color) 35%, transparent);
+    transition: transform var(--duration-base) var(--easing-spring);
+  }
+  &:checked {
+    background: linear-gradient(135deg, var(--accent-secondary), var(--accent));
+    border-color: var(--accent);
+    &::before { transform: translateX(18px); background: var(--accent-contrast); }
+  }
+  &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}

@@ -42,3 +42,7 @@ next-env.d.ts
 
 
 snippets.db*
+
+rough_work/*
+
+dev_log/*
